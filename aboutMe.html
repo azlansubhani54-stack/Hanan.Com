@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="responsive.css">
+
+    <title>AboutME</title>
+<style>
+    /* Body & Navbar already exists from previous code */
+body {
+    background-color: rgb(15, 15, 15);
+    font-family: Arial, sans-serif;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Navbar */
+.navbar {
+    width: 100%;
+    background-color: rgb(18, 18, 18);
+    border-radius: 15px 15px 0 0;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    padding: 15px 30px;
+}
+
+.navbar li {
+    margin-right: 30px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 8px 14px;
+    transition: color 0.3s ease;
+}
+
+.navbar a:hover, .navbar a.active {
+    color: rgb(30, 144, 255);
+    border-radius: 6px;
+}
+
+/* Welcome Section */
+.welcome-container {
+    text-align: center;
+    margin-top: 150px;
+    animation: fadeIn 2s ease forwards;
+    opacity: 0;
+}
+
+.welcome-text {
+    font-size: 56px;
+    margin-bottom: 12px;
+    animation: slideIn 1.5s ease forwards;
+    opacity: 0;
+}
+
+.sub-text {
+    font-size: 24px;
+    color: rgb(180, 180, 180);
+    animation: slideIn 2s ease forwards;
+    opacity: 0;
+}
+
+/* Short Intro Section */
+.intro-section {
+    text-align: center;
+    max-width: 800px;
+    margin: 50px auto;
+    font-size: 20px;
+    color: rgb(200, 200, 200);
+    line-height: 1.6;
+    opacity: 0;
+    animation: fadeIn 2s ease forwards;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    0% { transform: translateY(30px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+/* ===== NAVBAR ===== */
+.navbar {
+    width: 100%;
+    background-color: rgb(18, 18, 18);
+    border-radius: 15px 15px 0 0;
+}
+
+.nav-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+.logo {
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.menu-btn {
+    display: none;
+    font-size: 26px;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+/* Menu */
+.navbar ul {
+    list-style: none;
+    display: flex;
+    padding: 15px 30px;
+}
+
+.navbar li {
+    margin-right: 30px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+
+    .menu-btn {
+        display: block;
+    }
+
+    .navbar ul {
+        flex-direction: column;
+        padding: 0;
+        margin: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease;
+    }
+
+    .navbar ul.show {
+        max-height: 300px;
+    }
+
+    .navbar li {
+        margin: 0;
+        text-align: center;
+        padding: 15px 0;
+        border-top: 1px solid #333;
+    }
+}
+
+</style>
+</head>
+<body>
+
+    <div class="navbar">
+    <div class="nav-header">
+        
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    </div>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <ul id="navMenu" class="nav-menu"></ul>
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="MySkils.html">My Skills</a></li>
+            <li><a href="aboutMe.html">About Me</a></li>
+            <li><a href="languages.html">Languages</a></li>
+        </ul>
+    </div>
+
+
+    <!-- Short Intro Section -->
+    <div class="intro-section">
+        <h2>Hello! I am Hanan</h2>
+        <p>
+            I am a Class 9 student and a <strong>professional thumbnail designer</strong>.  
+            I also have <strong>intermediate-level web development skills</strong> and am learning <strong>C++ programming</strong> to build exciting projects.  
+        </p>
+    </div>
+<script>
+function toggleMenu() {
+    document.getElementById("navMenu").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>

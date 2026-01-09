@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="responsive.css">
+
+    <title>Languages</title>
+    <style>
+/* =====================
+   BODY
+   ===================== */
+body {
+    background-color: rgb(15, 15, 15);
+    font-family: Arial, sans-serif;
+    color: white;
+    overflow-x: hidden;
+    margin: 0;
+}
+
+/* =====================
+   NAVBAR
+   ===================== */
+.navbar {
+    width: 100%;
+    background-color: rgb(18, 18, 18);
+    border-radius: 15px 15px 0 0;
+}
+
+/* Top bar (logo + toggle) */
+.nav-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Toggle button */
+.menu-btn {
+    display: none;
+    font-size: 26px;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+/* Menu list */
+.navbar ul {
+    list-style: none;
+    display: flex;
+    padding: 15px 30px;
+    margin: 0;
+}
+
+.navbar li {
+    margin-right: 30px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 8px 14px;
+    transition: color 0.3s ease;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: rgb(30, 144, 255);
+}
+
+/* =====================
+   LANGUAGES SECTION
+   ===================== */
+.languages-container {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.section-title {
+    font-size: 48px;
+    margin-bottom: 40px;
+    animation: fadeIn 1s ease forwards;
+    opacity: 0;
+}
+
+/* Language cards */
+.language-card {
+    display: inline-block;
+    width: 180px;
+    margin: 20px;
+    background-color: rgb(24, 24, 24);
+    border-radius: 12px;
+    padding: 30px 20px;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    opacity: 0;
+    animation: slideUp 1s forwards;
+}
+
+.language-card img {
+    width: 80px;
+    margin-bottom: 15px;
+    animation: rotateIn 1s ease forwards;
+}
+
+.language-card h2 {
+    font-size: 22px;
+    margin-top: 10px;
+}
+
+.language-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 10px 20px rgba(30, 144, 255, 0.5);
+}
+
+/* =====================
+   ANIMATIONS
+   ===================== */
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes rotateIn {
+    from { transform: rotate(-360deg); opacity: 0; }
+    to { transform: rotate(0); opacity: 1; }
+}
+
+/* Card animation delay */
+.language-card:nth-child(1) { animation-delay: 0.3s; }
+.language-card:nth-child(2) { animation-delay: 0.6s; }
+.language-card:nth-child(3) { animation-delay: 0.9s; }
+
+/* =====================
+   MOBILE RESPONSIVE
+   ===================== */
+@media (max-width: 768px) {
+
+    /* Show toggle */
+    .menu-btn {
+        display: block;
+    }
+
+    /* Mobile menu */
+    .navbar ul {
+        flex-direction: column;
+        padding: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease-in-out;
+        width: 100%;
+    }
+
+    .navbar ul.show {
+        max-height: 400px;
+    }
+
+    .navbar li {
+        margin: 0;
+        padding: 15px 0;
+        text-align: center;
+        border-top: 1px solid #333;
+        width: 100%;
+    }
+
+    .navbar a {
+        display: block;
+        width: 100%;
+        text-align: center;
+    }
+
+    /* Cards mobile */
+    .language-card {
+        width: 90%;
+        max-width: 320px;
+        margin: 15px auto;
+    }
+
+    .section-title {
+        font-size: 32px;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+    <div class="nav-header">
+       
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    </div>
+
+    <!-- Navbar -->
+    <div class="navbar">
+         <ul id="navMenu" class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="MySkils.html">My Skills</a></li>
+            <li><a href="aboutMe.html">About Me</a></li>
+            <li><a href="languages.html" class="active">Languages</a></li>
+        </ul>
+    </div>
+
+    <!-- Languages Section -->
+    <div class="languages-container">
+        <h1 class="section-title">Languages</h1>
+        
+        <div class="language-card">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML Logo">
+            <h2>HTML</h2>
+        </div>
+
+        <div class="language-card">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS Logo">
+            <h2>CSS</h2>
+        </div>
+
+        <div class="language-card">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++ Logo">
+            <h2>C++</h2>
+        </div>
+    </div>
+<script>
+function toggleMenu() {
+    document.getElementById("navMenu").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>

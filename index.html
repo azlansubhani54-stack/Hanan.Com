@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="responsive.css">
+    <title>Welcome</title>
+    <style>
+        /* =====================
+   RESET
+   ===================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =====================
+   BODY
+   ===================== */
+body {
+    background-color: rgb(15, 15, 15);
+    font-family: Arial, sans-serif;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* =====================
+   NAVBAR
+   ===================== */
+.navbar {
+    width: 100%;
+    background-color: rgb(18, 18, 18);
+    border-radius: 15px;
+}
+
+/* Top row */
+.nav-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Toggle button */
+.menu-btn {
+    font-size: 28px;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    display: none;
+}
+
+/* Menu */
+.nav-menu {
+    list-style: none;
+    display: flex;
+    padding: 15px 30px;
+}
+
+.nav-menu li {
+    margin-right: 30px;
+}
+
+.nav-menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 8px 14px;
+    transition: color 0.3s ease;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    color: rgb(30, 144, 255);
+}
+
+/* =====================
+   WELCOME SECTION
+   ===================== */
+.welcome-container {
+    text-align: center;
+    margin-top: 150px;
+    animation: fadeIn 2s ease forwards;
+    opacity: 0;
+}
+
+.welcome-text {
+    font-size: 60px;
+    animation: slideIn 1.5s ease forwards;
+    opacity: 0;
+}
+
+.sub-text {
+    font-size: 24px;
+    color: rgb(180, 180, 180);
+    animation: slideIn 2s ease forwards;
+    opacity: 0;
+}
+
+/* =====================
+   ANIMATIONS
+   ===================== */
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* =====================
+   MOBILE RESPONSIVE
+   ===================== */
+@media (max-width: 768px) {
+
+    /* Show toggle */
+    .menu-btn {
+        display: block;
+    }
+
+    /* Hide menu by default */
+    .nav-menu {
+        flex-direction: column;
+        padding: 0;
+        margin: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease-in-out;
+        width: 100%;
+    }
+
+    /* Show menu when toggled */
+    .nav-menu.show {
+        max-height: 400px;
+    }
+
+    .nav-menu li {
+        margin: 0;
+        padding: 15px 0;
+        text-align: center;
+        border-top: 1px solid #333;
+    }
+
+    .nav-menu a {
+        display: block;
+        width: 100%;
+        text-align: center;
+    }
+
+    /* Resize text */
+    .welcome-text {
+        font-size: 32px;
+    }
+
+    .sub-text {
+        font-size: 18px;
+    }
+
+    .welcome-container {
+        margin-top: 80px;
+        padding: 0 15px;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+    <div class="nav-header">
+        
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    </div>
+
+    <!-- Navbar -->
+    <div class="navbar">
+         <ul id="navMenu" class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="MySkils.html">My Skills</a></li>
+            <li><a href="aboutMe.html">About Me</a></li>
+            <li><a href="languages.html">Languages</a></li>
+        </ul>
+    </div>
+
+    <!-- Welcome Section -->
+    <div class="welcome-container">
+        <h1 class="welcome-text">Welcome to My Website</h1>
+        <p class="sub-text">Hanan Subhani</p>
+    </div>
+
+    <script>
+function toggleMenu() {
+    document.getElementById("navMenu").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>

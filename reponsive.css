@@ -1,0 +1,68 @@
+/* ==============================
+   MOBILE RESPONSIVE CSS
+   ============================== */
+
+@media (max-width: 768px) {
+
+    /* ===== BODY ===== */
+    body {
+        overflow-x: hidden;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar ul {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 10px;
+    }
+
+    .navbar li {
+        margin: 10px 0;
+    }
+
+    .navbar a {
+        font-size: 18px;
+        padding: 10px 16px;
+    }
+
+    /* ===== WELCOME PAGE ===== */
+    .welcome-container {
+        padding: 60px 15px;
+        text-align: center;
+    }
+
+    .welcome-text {
+        font-size: 32px;
+    }
+
+    .sub-text {
+        font-size: 18px;
+    }
+
+    /* ===== LANGUAGES / SKILLS SECTION ===== */
+    .languages-container {
+        padding: 40px 10px;
+    }
+
+    .section-title {
+        font-size: 32px;
+        margin-bottom: 30px;
+    }
+
+    /* ===== CARDS ===== */
+    .language-card {
+        width: 90%;
+        max-width: 320px;
+        margin: 15px auto;
+        padding: 25px 15px;
+    }
+
+    .language-card img {
+        width: 70px;
+    }
+
+    .language-card h2 {
+        font-size: 20px;
+    }
+}
